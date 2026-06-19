@@ -13,6 +13,7 @@ sys.path.append(
 )
 
 from predict import predict_risk
+from affordability import calculate_affordability
 
 # ==========================
 # MAPPINGS
@@ -136,6 +137,13 @@ with col2:
         value=35
     )
 
+    monthly_income = st.number_input(
+        "Monthly Income (₹)",
+        min_value=1000,
+        max_value=1000000,
+        value=50000
+    )
+
     installment_rate = st.selectbox(
         "Installment Rate",
         [1, 2, 3, 4]
@@ -253,6 +261,12 @@ if st.button("🔍 Predict Credit Risk"):
 
     result = predict_risk(sample_customer)
 
+    affordability = calculate_affordability(
+        credit_amount,
+        duration,
+        monthly_income
+    )
+
     st.success("Prediction Completed Successfully")
 
     # ==========================
@@ -359,3 +373,51 @@ if st.button("🔍 Predict Credit Risk"):
         "Projected Score",
         result["projected_score"]
     )
+
+    # ==========================
+    # AFFORDABILITY ANALYSIS
+    # ==========================
+
+    st.subheader("💰 Affordability Analysis")
+
+    a1, a2, a3 = st.columns(3)
+
+    with a1:
+        st.metric(
+            "Monthly Income",
+            f"₹{monthly_income:,.0f}"
+        )
+
+    with a2:
+        st.metric(
+            "Estimated EMI",
+            f"₹{affordability['estimated_emi']:,.0f}"
+        )
+
+    with a3:
+        st.metric(
+            "Affordability Ratio",
+            f"{affordability['affordability_ratio']}%"
+        )
+
+    status = affordability["status"]
+
+    if status == "Excellent":
+        st.success(
+            f"Affordability Status: {status}"
+        )
+
+    elif status == "Good":
+        st.info(
+            f"Affordability Status: {status}"
+        )
+
+    elif status == "Moderate":
+        st.warning(
+            f"Affordability Status: {status}"
+        )
+
+    else:
+        st.error(
+            f"Affordability Status: {status}"
+        )
