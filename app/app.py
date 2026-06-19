@@ -92,13 +92,15 @@ st.sidebar.markdown("""
 st.title("💳 AI Credit Wellness Assistant")
 
 st.caption(
-   st.info(
+    "AI-powered credit scoring, explanation and improvement planning system"
+)
+
+st.info(
     """
     This application predicts credit risk using machine learning,
     explains the factors influencing the prediction,
     and provides actionable recommendations to improve credit health.
     """
-)
 )
 
 st.markdown("### Customer Information")
@@ -189,17 +191,13 @@ if st.button("🔍 Predict Credit Risk"):
     sample_customer = {
 
         "CheckingAccount":
-            checking_account_options[
-                checking_account
-            ],
+            checking_account_options[checking_account],
 
         "Duration":
             duration,
 
         "CreditHistory":
-            credit_history_options[
-                credit_history
-            ],
+            credit_history_options[credit_history],
 
         "Purpose":
             "A43",
@@ -208,14 +206,10 @@ if st.button("🔍 Predict Credit Risk"):
             credit_amount,
 
         "SavingsAccount":
-            savings_options[
-                savings_account
-            ],
+            savings_options[savings_account],
 
         "EmploymentSince":
-            employment_options[
-                employment_since
-            ],
+            employment_options[employment_since],
 
         "InstallmentRate":
             installment_rate,
@@ -239,9 +233,7 @@ if st.button("🔍 Predict Credit Risk"):
             "A143",
 
         "Housing":
-            housing_options[
-                housing
-            ],
+            housing_options[housing],
 
         "ExistingCredits":
             existing_credits,
